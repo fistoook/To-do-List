@@ -1,4 +1,6 @@
-const todoList = [];
+const todoList = JSON.parse(localStorage.getItem('todoList')) ||  [];
+
+updateTodoList();
 
 function addTodo() {
   // get the input element
@@ -9,6 +11,9 @@ function addTodo() {
 
   // add the todo to the list
   todoList.push(todoName);
+
+  // update local storage
+  localStorage.setItem('todoList', JSON.stringify(todoList));
 
   // reset input
   inputElement.value = '';
