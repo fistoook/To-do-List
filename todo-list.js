@@ -1,13 +1,36 @@
-let todoArray = [];
+const todoList = [];
 
 function addTodo() {
+  // get the input element
   const inputElement = document.querySelector('.js-todo-input');
-  todoArray.push(inputElement.value);
+
+  // get the todo name from the input
+  const todoName = inputElement.value;
+
+  // add the todo to the list
+  todoList.push(todoName);
+
+  // reset input
   inputElement.value = '';
-  console.log(todoArray)
+  
+  updateTodoList();
 ;};
 
 function handleOnKeyDown(event) {
   if (event.key === 'Enter')
     addTodo();
+}
+
+function updateTodoList() {
+  const todoListElement = document.querySelector('.js-todo-list');
+  let todoListHTML = '';
+
+  for (let i = 0; i < todoList.length; i++) {
+    const todo = todoList[i];
+    const html = `<p>${todo}</p>`;
+
+    todoListHTML += html;
+  }
+
+  todoListElement.innerHTML = todoListHTML;
 }
