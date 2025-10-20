@@ -16,17 +16,18 @@ function addTodo() {
   // create the todo object
   const todo = {
     name: todoName, 
-    dueDate: dueDate
+    dueDate
   };
-  
+
   // add the todo to the list
   todoList.push(todo);
 
   // update local storage
   localStorage.setItem('todoList', JSON.stringify(todoList));
 
-  // reset input
+  // reset inputs
   inputElement.value = '';
+  dateInputElement.value = '';
   
   updateTodoList();
 ;};
@@ -42,17 +43,15 @@ function updateTodoList() {
 
   for (let i = 0; i < todoList.length; i++) {
     const todoObject = todoList[i];
-    const { name } = todoObject;
-    const { dueDate } = todoObject;
+    const { name, dueDate } = todoObject;
     const html = `
-      <p>
-        ${name} ${dueDate} 
-        <button onclick = "
-          todoList.splice(${i}, 1);
-          updateTodoList();
-          localStorage.setItem('todoList', JSON.stringify(todoList));
-        ">Delete</button>
-      </p>
+      <div>${name}</div>
+      <div>${dueDate}</div>
+      <button onclick = "
+        todoList.splice(${i}, 1);
+        updateTodoList();
+        localStorage.setItem('todoList', JSON.stringify(todoList));
+      " class = "todo-delete-button">Delete</button>
     `;
 
     todoListHTML += html;

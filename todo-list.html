@@ -9,17 +9,21 @@
   </head>
 
   <body>
-    <p>Todo List</p>
+    <h1>Todo List</h1>
 
-    <input placeholder = "Todo name" class = "js-todo-input" onkeydown = "handleOnKeyDown(event);">
+    <div class = "todo-list-grid">
+      <div class = "todo-input-grid">
+        <input placeholder = "Todo name" class = "js-todo-input name-input" onkeydown = "handleOnKeyDown(event);">
 
-    <input type = "date" class = "js-date-input">
+        <input type = "date" class = "js-date-input date-input">
 
-    <button onclick = "addTodo();">
-      Add
-    </button>
+        <button onclick = "addTodo();" class = "add-todo-button">
+          Add
+        </button>
+      </div>
 
-    <div class = "js-todo-list"></div>
+      <div class = "js-todo-list todo-grid"></div>
+    </div>
 
     <script src = "todo-list.js"></script>
   </body>
